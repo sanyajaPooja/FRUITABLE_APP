@@ -1,0 +1,125 @@
+﻿@model fruitable_app.Models.Product
+
+<style>
+.product-img-box{
+    height:350px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f8f9fa;
+    border-radius:10px;
+    padding:20px;
+}
+
+.product-img-box img{
+    max-height:100%;
+    max-width:100%;
+    object-fit:contain;
+}
+
+.product-details{
+    padding:20px;
+}
+</style>
+
+<div class="row mt-4">
+
+    <!-- IMAGE -->
+    <div class="col-md-6">
+        <div class="product-img-box">
+            <img src="@Model.Image" />
+        </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="col-md-6 product-details">
+
+        <h2>@Model.ProductName</h2>
+
+        <!-- PRICE -->
+        <h3 class="text-success">
+            ₹<span id="price">@Model.PricePerKg</span> / kg
+        </h3>
+
+        <p class="text-muted">
+            @Model.Description
+        </p>
+
+
+
+
+        <!-- FORM START (IMPORTANT) -->
+        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+
+            <!-- PRODUCT ID -->
+            <input type="hidden" name="productId" value="@Model.ProductId" />
+
+            <!-- SELECTED WEIGHT -->
+            <input type="hidden" id="selectedWeight" name="selectedWeight"  />
+
+            <!-- WEIGHT BUTTONS -->
+            <h5>Select Weight:</h5>
+
+            <div class="mb-3">
+                <button type="button" class="btn btn-outline-success weight-btn" data-weight="0.25">250gm</button>
+                <button type="button" class="btn btn-outline-success weight-btn" data-weight="0.5">500gm</button>
+                <button type="button" class="btn btn-outline-success weight-btn" data-weight="1">1kg</button>
+                <button type="button" class="btn btn-outline-success weight-btn" data-weight="2">2kg</button>
+                <button type="button" class="btn btn-outline-success weight-btn" data-weight="3">3kg</button>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">
+                    Add To Cart
+                </button>
+
+                <a asp-controller="Order"
+                   asp-action="Checkout"
+                   class="btn btn-warning">
+                    Buy Now
+                </a>
+            </div>
+
+        </form>
+        <!-- FORM END -->
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+
+    let basePrice = @Model.PricePerKg;
+
+    document.querySelectorAll(".weight-btn").forEach(btn => {
+
+        btn.addEventListener("click", function () {
+
+            // REMOVE ACTIVE
+            document.querySelectorAll(".weight-btn").forEach(b => {
+                b.classList.remove("btn-success");
+                b.classList.add("btn-outline-success");
+            });
+
+            // ADD ACTIVE
+            this.classList.remove("btn-outline-success");
+            this.classList.add("btn-success");
+
+            let weight = this.getAttribute("data-weight");
+
+            // SET HIDDEN VALUE
+            document.getElementById("selectedWeight").value = weight + "kg";
+
+            // UPDATE PRICE
+            let total = basePrice * weight;
+            document.getElementById("price").innerText = total.toFixed(2);
+        });
+
+    });
+
+</script>
+}
+
+
+

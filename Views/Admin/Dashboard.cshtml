@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f7f6;
+    }
+
+    h1 {
+        font-weight: 600;
+        color: #2e7d32;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        padding: 25px;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .card-custom:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* ✅ SAME GREEN THEME */
+    .green-card {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    /* ✅ HIGHLIGHT (ORDERS) */
+    .highlight-card {
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+
+    .section-card {
+        border-radius: 15px;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .list-group-item {
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+
+
+
+<div class="row g-4">
+
+    <!-- USERS -->
+    <div class="col-md-4">
+        <div class="card-custom green-card text-center">
+            <h5>Total Users</h5>
+            <h2>@ViewBag.TotalUsers</h2>
+        </div>
+    </div>
+
+    <!-- ORDERS (Highlight) -->
+    <div class="col-md-4">
+        <div class="card-custom highlight-card text-center">
+            <h5>Total Orders</h5>
+            <h2>@ViewBag.TotalOrders</h2>
+        </div>
+    </div>
+
+    <!-- REVENUE -->
+    <div class="col-md-4">
+        <div class="card-custom green-card text-center">
+            <h5>Total Revenue</h5>
+            <h2>₹@ViewBag.TotalRevenue</h2>
+        </div>
+    </div>
+
+</div>
+<br><br><br>
+<div class="col-md-6">
+    <div class="section-card">
+
+        <h5 class="mb-3">New Subscriptions</h5>
+
+        <ul class="list-group">
+
+            @if (ViewBag.RecentSubscribers != null && ViewBag.RecentSubscribers.Count > 0)
+            {
+                foreach (var sub in ViewBag.RecentSubscribers)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <i class="bi bi-envelope-fill text-success me-2"></i>
+                            @sub.Email
+                        </div>
+
+                        <span class="badge bg-success">New</span>
+
+                    </li>
+                }
+            }
+            else
+            {
+                <li class="list-group-item text-muted text-center">
+                    No subscriptions yet
+                </li>
+            }
+
+        </ul>
+
+    </div>
+</div>

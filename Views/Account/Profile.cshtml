@@ -1,0 +1,180 @@
+﻿@model fruitable_app.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">My Profile</h2>
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success">@ViewBag.Success</div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="row">
+
+        <!-- PROFILE IMAGE -->
+        <div class="col-md-4 text-center">
+
+            <img src="~/images/@(string.IsNullOrEmpty(Model.ProfileImage) ? "default.png" : Model.ProfileImage)"
+                 class="img-fluid rounded-circle mb-3"
+                 style="width:150px;height:150px;object-fit:cover;" />
+
+            <p class="text-muted">Profile Picture</p>
+
+            <!-- Upload New Image -->
+            <div class="mt-2">
+                <input type="file" name="ProfileImageFile" class="form-control" />
+            </div>
+
+        </div>
+
+        <!-- DETAILS -->
+        <div class="col-md-8">
+
+            <div class="mb-3">
+                <label>Full Name</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+
+            <hr />
+
+            <h5>Change Password</h5>
+
+            <div class="mb-3">
+                <label>Old Password</label>
+                <input asp-for="OldPassword" type="password" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>New Password</label>
+                <input asp-for="NewPassword" type="password" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Confirm Password</label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+
+
+@* @model fruitable_app.Models.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Verify OTP";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2 class="mb-4">My Profile</h2>
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success">@ViewBag.Success</div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="row">
+
+        <!-- PROFILE IMAGE -->
+        
+        <div class="col-md-4 text-center">
+            <img src="~/images/@Model.ProfileImage"
+                 class="img-fluid rounded-circle mb-3"
+                 style="width:150px;height:150px;object-fit:cover;" />
+
+            <p class="text-muted">Profile Picture</p>
+        </div>
+
+        <!-- PROFILE IMAGE -->
+        @* <div class="col-md-4 text-center">
+            <img src="~/images/@Model.ProfileImage"
+                 class="img-fluid rounded-circle mb-3"
+                 style="width:150px;height:150px;object-fit:cover;" />
+
+            <p class="text-muted">Profile Picture</p>
+        </div> *@
+
+
+
+        <!-- DETAILS -->
+       @*  <div class="col-md-8">
+
+            <div class="mb-3">
+                <label>Full Name</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+
+            <hr />
+
+            <h5>Change Password</h5>
+
+            <div class="mb-3">
+                <label>Old Password</label>
+                <input asp-for="OldPassword" type="password" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>New Password</label>
+                <input asp-for="NewPassword" type="password" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Confirm Password</label>
+                <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Update Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</form>  *@

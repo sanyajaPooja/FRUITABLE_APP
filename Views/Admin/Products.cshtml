@@ -1,0 +1,113 @@
+﻿@model List<fruitable_app.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Manage Products</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Product
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th>Category</th>
+        
+        <th>Action</th>   <!-- ✅ NEW COLUMN -->
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>
+                <img src="@item.Image" width="70" />
+            </td>
+
+            <td>@item.ProductName</td>
+
+            <td>₹@item.PricePerKg</td>
+
+            <td>@item.Description</td>
+
+            <td>@item.Category.CategoryName</td>
+     
+
+            <td>
+                <!-- ✅ EDIT BUTTON -->
+                <a asp-action="Edit"
+                   asp-route-id="@item.ProductId"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <!-- ✅ DELETE BUTTON -->
+                <a asp-action="Delete"
+                   asp-route-id="@item.ProductId"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure to delete this product?');">
+                    Delete
+                </a>
+            </td>
+
+        </tr>
+    }
+
+</table>
+
+
+
+@* @model List<fruitable.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Manage Products</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">Add Product</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Description</th>
+<th>Action</th>
+</tr>
+
+@foreach (var item in Model)
+{
+<tr>
+
+<td>
+<img src="@item.ImageUrl" width="80" />
+</td>
+
+<td>@item.Name</td>
+
+<td>₹@item.Price</td>
+
+<td>@item.Description</td>
+
+<td>
+
+<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>
+
+<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+
+</td>
+
+</tr>
+}
+
+</table> *@

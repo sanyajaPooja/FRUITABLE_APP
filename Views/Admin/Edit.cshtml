@@ -1,0 +1,190 @@
+﻿@model fruitable_app.Models.Product
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Price</label>
+        <input asp-for="PricePerKg" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <input asp-for="Description" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Season</label>
+        <select asp-for="CategoryId"
+                class="form-control"
+                asp-items="ViewBag.Categories">
+        </select>
+    </div>
+
+    <!-- OLD IMAGE SHOW -->
+    <div class="form-group">
+        <label>Current Image</label><br />
+        <img src="@Model.Image" width="100" />
+    </div>
+
+    <!-- NEW IMAGE UPLOAD -->
+    <div class="form-group">
+        <label>Change Image</label>
+        <input type="file" name="ImageFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Products"
+       asp-controller="Admin"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+
+</form>
+
+
+@* 
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+<input type="hidden" asp-for="ProductId" />
+<input type="hidden" asp-for="Image" />
+
+<div class="mb-3">
+<label>Product Name</label>
+<input asp-for="ProductName" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Price</label>
+<input asp-for="Price" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Season</label>
+<select asp-for="CategoryId"
+        class="form-control"
+        asp-items="ViewBag.Categories">
+</select>
+</div>
+
+<div class="mb-3">
+<label>Current Image</label><br/>
+
+@if(Model.Image != null)
+{
+<img src="@Model.Image" width="120" height="120"/>
+}
+
+</div>
+
+<div class="mb-3">
+<label>Upload New Image</label>
+<input type="file" name="ImageFile" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Description</label>
+<textarea asp-for="Description" class="form-control"></textarea>
+</div>
+
+<button class="btn btn-primary">Update</button> 
+
+<a asp-action="Products"
+   asp-controller="Admin"
+   class="btn btn-secondary">
+Back
+</a>
+
+</form>*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @model fruitable.Models.Product
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="ImageUrl" />
+
+<div class="mb-3">
+<label>Name</label>
+<input asp-for="Name" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Price</label>
+<input asp-for="Price" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Season</label>
+<select asp-for="Season" class="form-control">
+<option value="Summer">Summer</option>
+<option value="Winter">Winter</option>
+<option value="Monsoon">Monsoon</option>
+<option value="All">All</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Stock</label>
+<input asp-for="Stock" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Current Image</label><br/>
+@if(Model.ImageUrl != null)
+{
+    <img src="@Model.ImageUrl" width="120" height="120"/>
+}
+</div>
+
+<div class="mb-3">
+<label>Upload New Image</label>
+<input type="file" name="ImageFile" class="form-control"/>
+</div>
+
+<div class="mb-3">
+<label>Description</label>
+<textarea asp-for="Description" class="form-control" rows="3"></textarea>
+</div>
+
+<button class="btn btn-primary">Update</button>
+<a asp-action="Index" asp-controller="Product" class="btn btn-secondary">Back</a>
+
+</form> *@

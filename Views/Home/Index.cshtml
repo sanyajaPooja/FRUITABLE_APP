@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Premium Organic Fruits";
+}
+
+<div class="hero-wrap d-flex align-items-center mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-start">
+                <span class="badge bg-success mb-2 px-3 py-2 rounded-pill">100% Organic & Fresh</span>
+                <h1 class="display-3 fw-bold mb-3 text-dark">Eat Fresh, <br><span class="text-success">Live Healthy.</span></h1>
+                <p class="text-muted mb-4 lead">Premium fruits curated for your health. Farm-to-table delivery within 24 hours.</p>
+                <div class="d-flex gap-3">
+                    <a asp-controller="Shop" asp-action="Index" class="btn btn-success btn-lg rounded-pill px-5 shadow-lg">Shop Now</a>
+                    <a href="#seasonal" class="btn btn-outline-dark btn-lg rounded-pill px-4">Explore Seasons</a>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-circle shadow-lg floating-img" alt="Fruit Basket">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="p-4 border-0 shadow-sm rounded-4 feature-card">
+                <div class="icon-box mb-3 text-success"><i class="bi bi-truck fs-1"></i></div>
+                <h5 class="fw-bold">Fast Delivery</h5>
+                <p class="text-muted small">Home delivery within 24 hours of harvest.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 border-0 shadow-sm rounded-4 feature-card">
+                <div class="icon-box mb-3 text-success"><i class="bi bi-shield-check fs-1"></i></div>
+                <h5 class="fw-bold">100% Organic</h5>
+                <p class="text-muted small">No pesticides, no chemicals, just pure nature.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 border-0 shadow-sm rounded-4 feature-card">
+                <div class="icon-box mb-3 text-success"><i class="bi bi-wallet2 fs-1"></i></div>
+                <h5 class="fw-bold">Smart Savings</h5>
+                <p class="text-muted small">Affordable subscription plans for daily health.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seasonal" class="container py-5 mb-5">
+    <div class="text-center mb-5">
+        <h6 class="text-success fw-bold text-uppercase tracking-wider">Our Seasonal Collections</h6>
+        <h2 class="display-5 fw-bold text-dark">Freshness for Every Weather</h2>
+        <p class="text-muted mx-auto" style="max-width: 600px;">Directly picked from our orchards. Click the buttons below to see our seasonal variety.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="season-card shadow-sm rounded-4 border-0 bg-white p-4 text-center h-100" style="border-top: 5px solid #198754 !important;">
+                <div class="display-4 text-success mb-3">
+                    <i class="bi bi-sun-fill"></i> @* Agar Bootstrap Icons use kar rahe hain *@
+                    <span style="font-size: 40px;"></span>
+                </div>
+                <h4 class="fw-bold mb-2">Summer Splash</h4>
+                <p class="text-muted small mb-4">Refreshing & Hydrating Fruits</p>
+
+                <button class="btn btn-success rounded-pill w-100 fw-bold shadow-sm"
+                        type="button" data-bs-toggle="collapse" data-bs-target="#summerList">
+                    View Summer Catalog
+                </button>
+
+                <div class="collapse mt-3" id="summerList">
+                    <div class="card card-body border-0 bg-light rounded-3 text-start">
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="bi bi-check2 text-success me-2"></i>Alphonso Mango</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Sweet Grapes</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Watermelon</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Muskmelon</li>
+                            <li><i class="bi bi-check2 text-success me-2"></i>Lychee</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="season-card shadow-sm rounded-4 border-0 bg-white p-4 text-center h-100" style="border-top: 5px solid #0dcaf0 !important;">
+                <div class="display-4 text-info mb-3">
+                    <span style="font-size: 40px;">🌧️</span>
+                </div>
+                <h4 class="fw-bold mb-2">Monsoon Fresh</h4>
+                <p class="text-muted small mb-4">Immunity Boosting Selection</p>
+
+                <button class="btn btn-info text-white rounded-pill w-100 fw-bold shadow-sm"
+                        type="button" data-bs-toggle="collapse" data-bs-target="#monsoonList">
+                    Explore Monsoon
+                </button>
+
+                <div class="collapse mt-3" id="monsoonList">
+                    <div class="card card-body border-0 bg-light rounded-3 text-start">
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="bi bi-check2 text-info me-2"></i>Red Plums</li>
+                            <li><i class="bi bi-check2 text-info me-2"></i>Black Jamun</li>
+                            <li><i class="bi bi-check2 text-info me-2"></i>Fresh Pears</li>
+                            <li><i class="bi bi-check2 text-info me-2"></i>Pomegranate</li>
+                            <li><i class="bi bi-check2 text-info me-2"></i>Custard Apple</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="season-card shadow-sm rounded-4 border-0 bg-white p-4 text-center h-100" style="border-top: 5px solid #dc3545 !important;">
+                <div class="display-4 text-danger mb-3">
+                    <span style="font-size: 40px;">❄️</span>
+                </div>
+                <h4 class="fw-bold mb-2">Winter Harvest</h4>
+                <p class="text-muted small mb-4">Energy & Vitamin Rich Picks</p>
+
+                <button class="btn btn-danger rounded-pill w-100 fw-bold shadow-sm"
+                        type="button" data-bs-toggle="collapse" data-bs-target="#winterList">
+                    Shop Winter Picks
+                </button>
+
+                <div class="collapse mt-3" id="winterList">
+                    <div class="card card-body border-0 bg-light rounded-3 text-start">
+                        <ul class="list-unstyled mb-0">
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Kashmiri Apple</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Nagpur Orange</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Strawberries</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Zesty Kiwi</li>
+                            <li><i class="bi bi-check2 text-danger me-2"></i>Guava</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

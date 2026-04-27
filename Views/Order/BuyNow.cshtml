@@ -1,0 +1,152 @@
+﻿@model List<fruitable_app.Models.Cart>
+
+<h2>Checkout</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+@{
+decimal grandTotal = 0;
+}
+
+@if (Model != null && Model.Count > 0)
+{
+    foreach (var item in Model)
+    {
+        decimal total = item.Price * item.Quantity;
+        grandTotal += total;
+
+<tr>
+<td>@item.ProductName</td>
+<td>₹@item.Price</td>
+<td>@item.Quantity</td>
+<td>₹@total</td>
+</tr>
+    }
+}
+else
+{
+<tr>
+<td colspan="4">Cart is empty</td>
+</tr>
+}
+
+<tr>
+<td colspan="3"><b>Grand Total</b></td>
+<td><b>₹@grandTotal</b></td>
+</tr>
+
+</table>
+
+<form method="post">
+
+<input name="name"
+       placeholder="Name"
+       class="form-control"
+       required />
+<br>
+
+<input name="address"
+       placeholder="Address"
+       class="form-control"
+       required />
+<br>
+
+<input name="phone"
+       placeholder="Phone"
+       class="form-control"
+       required />
+<br>
+
+<button type="submit"
+        class="btn btn-success"
+        onclick="return confirmOrder()">
+Place Order
+</button>
+
+</form>
+
+<script>
+function confirmOrder()
+{
+    return confirm("Are you sure you want to place this order?");
+}
+</script>
+
+
+
+@* @model List<fruitable.Models.Cart>
+
+<h2>Checkout</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+@{
+decimal grandTotal = 0;
+}
+@if (Model != null && Model.Count > 0)
+{
+    foreach (var item in Model)
+    {
+        decimal total = item.Price * item.Quantity;
+        grandTotal += total;
+
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Price</td>
+            <td>@item.Quantity</td>
+            <td>@total</td>
+        </tr>
+    }
+}
+else
+{
+    <tr>
+        <td colspan="4">Cart is empty</td>
+    </tr>
+}
+
+<tr>
+<td colspan="3"><b>Grand Total</b></td>
+<td><b>@grandTotal</b></td>
+</tr>
+
+</table>
+
+<form method="post">
+
+<input name="name" placeholder="Name" class="form-control" required />
+<br>
+
+<input name="address" placeholder="Address" class="form-control" required />
+<br>
+
+<input name="phone" placeholder="Phone" class="form-control" required />
+<br>
+
+<button type="submit" class="btn btn-success">
+Place Order
+</button>
+
+<script>
+function confirmOrder()
+{
+    return confirm("Are you sure you want to place this order?");
+}
+</script>
+
+</form>
+*@

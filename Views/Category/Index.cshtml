@@ -1,0 +1,69 @@
+﻿@model List<fruitable_app.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Manage Categories</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Category
+</a>
+
+<table class="table table-bordered">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Action</th>
+</tr>
+
+@foreach (var item in Model)
+{
+<tr>
+<td>@item.CategoryId</td>
+<td>@item.CategoryName</td>
+
+<td>
+<a asp-action="Delete" asp-route-id="@item.CategoryId"
+class="btn btn-danger">Delete</a>
+</td>
+
+</tr>
+}
+
+</table>
+
+@* 
+@model List<fruitable_app.Models.Category>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h3>Manage Categories</h3>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Category
+</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Category Name</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CategoryId</td>
+            <td>@item.CategoryName</td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.CategoryId"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+</table> *@

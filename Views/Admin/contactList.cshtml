@@ -1,0 +1,27 @@
+﻿@model List<Contact>
+
+@{
+        ViewData["Title"] = "Contact Messages";
+        Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Contact Messages</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Message</td>
+            </tr>
+        }
+    </tbody>
+</table>

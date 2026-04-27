@@ -1,0 +1,173 @@
+﻿@model List<fruitable_app.Models.Cart>
+
+<h2>Checkout</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>Cart is empty</p>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+
+        @{
+            decimal grandTotal = 0;
+        }
+
+        @foreach (var item in Model)
+        {
+            decimal total = item.Price * item.Quantity;
+            grandTotal += total;
+
+            <tr>
+                <td>@item.ProductName</td>
+                <td>₹@item.Price</td>
+                <td>@item.Quantity</td>
+                <td>₹@total</td>
+            </tr>
+        }
+
+        <tr>
+            <td colspan="3"><b>Grand Total</b></td>
+            <td><b>₹@grandTotal</b></td>
+        </tr>
+
+    </table>
+}
+
+<form asp-controller="Order"
+      asp-action="PlaceOrder"
+      method="post"
+      onsubmit="return confirm('Are you sure you want to place this order?')">
+
+    <input type="text" name="name" class="form-control" placeholder="Name" required />
+    <br>
+
+    <input type="text" name="address" class="form-control" placeholder="Address" required />
+    <br>
+
+    <input type="text" name="phone" class="form-control" placeholder="Phone" required />
+    <br>
+
+    <button type="submit" class="btn btn-success">
+        Place Order
+    </button>
+
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @model List<fruitable.Models.Cart>
+
+<h2>Checkout</h2>
+
+<table class="table table-bordered">
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Qty</th>
+    <th>Total</th>
+</tr>
+
+@{
+decimal grandTotal = 0;
+}
+
+@foreach (var item in Model)
+{
+    decimal total = item.Price * item.Quantity;
+    grandTotal += total;
+
+<tr>
+<td>@item.Name</td>
+<td>₹@item.Price</td>
+<td>@item.Quantity</td>
+<td>₹@total</td>
+</tr>
+}
+
+<tr>
+<td colspan="3"><b>Grand Total</b></td>
+<td><b>₹@grandTotal</b></td>
+</tr>
+</table>
+
+<form asp-controller="Order" asp-action="PlaceOrder" method="post"
+onsubmit="return confirm('Are you sure you want to place this order?')">
+
+<input type="text" name="name" class="form-control" placeholder="Name" required />
+<br>
+
+<input type="text" name="address" class="form-control" placeholder="Address" required />
+<br>
+
+<input type="text" name="phone" class="form-control" placeholder="Phone" required />
+<br>
+
+<button type="submit" class="btn btn-success">
+Place Order
+</button>
+
+</form> 
+
+<div class="card shadow p-4">
+    <h2 class="text-center mb-4">Order Invoice</h2>
+
+    <p><strong>Name:</strong> @ViewBag.Name</p>
+    <p><strong>Phone:</strong> @ViewBag.Phone</p>
+    <p><strong>Address:</strong> @ViewBag.Address</p>
+
+    <hr />
+
+    <p><strong>Product:</strong> @ViewBag.ProductName</p>
+    <p><strong>Product ID:</strong> @ViewBag.ProductId</p>
+    <p><strong>Quantity:</strong> @ViewBag.Quantity</p>
+
+    <h4 class="mt-3 text-success">
+        Total Amount: ₹@ViewBag.Total
+    </h4>
+
+    <a href="/Order/Orders" class="btn btn-primary mt-3">
+        Back to Products
+    </a>
+
+    <a asp-controller="Order"
+   asp-action="DownloadInvoice"
+   asp-route-name="@ViewBag.Name"
+   asp-route-phone="@ViewBag.Phone"
+   asp-route-address="@ViewBag.Address"
+   asp-route-productName="@ViewBag.ProductName"
+   asp-route-productId="@ViewBag.ProductId"
+   asp-route-quantity="@ViewBag.Quantity"
+   asp-route-total="@ViewBag.Total"
+   class="btn btn-success mt-3">
+
+    Download Receipt (PDF)
+
+</a>
+</div> *@

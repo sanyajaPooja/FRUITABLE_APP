@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Panel - Fruitables</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            background: linear-gradient(180deg, #28a745, #20c997);
+            color: white;
+            position: fixed;
+            width: 240px;
+            padding-top: 20px;
+        }
+
+        .sidebar h4 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 12px 20px;
+            display: block;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+            padding-left: 30px;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .card-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>Fruitables Admin</h4>
+
+        <a asp-controller="Admin" asp-action="Dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <a asp-controller="Admin" asp-action="Products">
+            <i class="bi bi-box"></i> Manage Products
+        </a>
+
+        <a asp-controller="Category" asp-action="Index">
+            <i class="bi bi-tags"></i> Manage Categories
+        </a>
+
+        <!-- ✅ Fixed Orders Link -->
+        <a asp-controller="AdminOrder" asp-action="Index">
+            <i class="bi bi-bag"></i> Manage Orders
+        </a>
+
+        <!-- ✅ Added Users -->
+        <a asp-controller="AdminUser" asp-action="Index">
+    <i class="bi bi-people"></i> Users
+</a>
+
+<!-- ✅ Added Contact Messages -->
+    <a asp-controller="Admin" asp-action="ContactList">
+        <i class="bi bi-arrow-left-circle"></i> Contact Messages
+    </a>
+
+        <!-- Back To Website -->
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-arrow-left-circle"></i> Back To Website
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="topbar d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">@ViewData["Title"]</h5>
+
+            <a asp-controller="Account" asp-action="Login" class="btn btn-danger btn-sm">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+
+        <div class="card-box">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

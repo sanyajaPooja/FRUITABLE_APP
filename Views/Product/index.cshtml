@@ -1,0 +1,186 @@
+﻿@model List<fruitable_app.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Search Bar Styling */
+    .search-wrapper {
+        max-width: 500px;
+        margin: 0 auto 30px auto;
+    }
+
+    .search-input {
+        border-radius: 50px !important;
+        padding: 12px 25px;
+        border: 2px solid #e0e0e0;
+        transition: 0.3s;
+    }
+
+    .search-input:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 8px rgba(40, 167, 69, 0.2);
+    }
+
+    /* Filter Buttons Styling */
+    .filter-container {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 8px 22px;
+        border: 2px solid #28a745;
+        background: white;
+        color: #28a745;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+        background: #28a745;
+        color: white;
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+    }
+
+    /* Modern Card Design */
+    .product-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        background: #fff;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .product-img-container {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .product-img-container img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .price-tag {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #28a745;
+    }
+
+    /* No result message */
+    #noResultMessage {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        font-size: 1.2rem;
+        color: #888;
+    }
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center mb-4" style="font-weight: 700; color: #333;">Explore Our Fruits</h2>
+
+    <div class="search-wrapper">
+        <input type="text" id="fruitSearch" class="form-control search-input" 
+               placeholder="Search by name (e.g. Apple, Mango)...">
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Fruits</button>
+        <button class="filter-btn" data-filter="summer">Summer</button>
+        <button class="filter-btn" data-filter="winter">Winter</button>
+        <button class="filter-btn" data-filter="monsoon">Monsoon</button>
+    </div>
+
+    <div class="row" id="productGrid">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item" 
+                 data-name="@item.ProductName.ToLower()" 
+                 data-season="@item.Description?.ToLower()"> 
+                
+                <div class="card h-100 product-card">
+                    <div class="product-img-container">
+                        <img src="@item.Image" alt="@item.ProductName">
+                    </div>
+                    
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-dark">@item.ProductName</h5>
+                        <p class="price-tag mb-3">₹@item.PricePerKg</p>
+                        
+                        <a asp-action="Details" 
+                           asp-route-id="@item.ProductId" 
+                           class="btn btn-success w-100 shadow-sm" style="border-radius: 8px;">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div id="noResultMessage">
+        <i class="fa fa-search mb-3" style="font-size: 3rem;"></i>
+        <p>Hume koi fruit nahi mila. Kuch aur try karein!</p>
+    </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById('fruitSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productItems = document.querySelectorAll('.product-item');
+    const noResult = document.getElementById('noResultMessage');
+
+    function filterProducts() {
+        const searchText = searchInput.value.toLowerCase();
+        const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+        let visibleCount = 0;
+
+        productItems.forEach(item => {
+            const name = item.getAttribute('data-name');
+            const season = item.getAttribute('data-season') || ""; // Database se aayi description/season
+
+            const matchesSearch = name.includes(searchText);
+            const matchesSeason = (activeFilter === 'all' || season.includes(activeFilter));
+
+            if (matchesSearch && matchesSeason) {
+                item.style.display = "block";
+                visibleCount++;
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+        // Show "No Result" if nothing matches
+        noResult.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    // Search Input Event
+    searchInput.addEventListener('input', filterProducts);
+
+    // Filter Buttons Event
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            filterProducts();
+        });
+    });
+</script>

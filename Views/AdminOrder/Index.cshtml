@@ -1,0 +1,163 @@
+﻿@*AdminOrder/Index*@
+
+@model List<fruitable_app.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Admin Manage Orders</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Items</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+
+                <!-- ✅ USER NAME -->
+                <td>@order.Name</td>
+
+                <!-- ✅ PHONE -->
+                <td>@order.Phone</td>
+
+                <!-- ✅ ADDRESS -->
+                <td>@order.Address</td>
+
+                <!-- ✅ DATE -->
+                <td>@order.OrderDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+
+                <!-- ✅ TOTAL -->
+                <td>₹@order.TotalAmount</td>
+
+                <!-- ✅ STATUS -->
+                <td>
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="orderId" value="@order.OrderId" />
+
+                        <select name="status" class="form-control"
+                                onchange="this.form.submit()">
+
+                            <option value="Pending" selected="@(order.Status == "Pending")">Pending</option>
+                            <option value="Processing" selected="@(order.Status == "Processing")">Processing</option>
+                            <option value="Delivered" selected="@(order.Status == "Delivered")">Delivered</option>
+                            <option value="Cancelled" selected="@(order.Status == "Cancelled")">Cancelled</option>
+
+                        </select>
+                    </form>
+                </td>
+
+                <!-- ✅ ITEMS -->
+                <td>
+                    <ul>
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <li>
+                                <b>@item.ProductName</b> (Qty: @item.Quantity)
+                            </li>
+                        }
+                    </ul>
+                </td>
+
+                <!-- ✅ DELETE -->
+                <td>
+                    <a asp-action="Delete"
+                       asp-route-id="@order.OrderId"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this order?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
+
+@* 
+@model List<fruitable_app.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Order";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Admin Manage Orders</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Order Id</th>
+        <th>Name</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Items</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var order in Model)
+    {
+        <tr>
+            <td>@order.OrderId</td>
+            <td>@order.Name</td>
+            <td>₹@order.TotalAmount</td>
+
+            <!-- ✅ STATUS UPDATE -->
+            <td>
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="orderId" value="@order.OrderId" />
+
+                    <select name="status" onchange="this.form.submit()">
+                        <option value="Pending" selected="@("Pending" == order.Status)">Pending</option>
+                        <option value="Processing" selected="@("Processing" == order.Status)">Processing</option>
+                        <option value="Delivered" selected="@("Delivered" == order.Status)">Delivered</option>
+                        <option value="Cancelled" selected="@("Cancelled" == order.Status)">Cancelled</option>
+                    </select>
+                </form>
+            </td>
+
+            <!-- ✅ ITEMS -->
+            <td>
+                <ul>
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <li>
+                            @item.ProductName (Qty: @item.Quantity)
+                        </li>
+                    }
+                </ul>
+            </td>
+
+            <!-- ✅ DELETE -->
+            <td>
+                <a asp-action="Delete" asp-route-id="@order.OrderId"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this order?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    }
+</table> *@
+
+
+
+

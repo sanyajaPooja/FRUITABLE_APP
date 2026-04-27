@@ -1,0 +1,54 @@
+﻿
+@model fruitable_app.Models.Order
+
+<h2 class="text-success">Order Placed Successfully</h2>
+
+<hr />
+
+<p><b>Name:</b> @Model.Name</p>
+<p><b>Phone:</b> @Model.Phone</p>
+<p><b>Address:</b> @Model.Address</p>
+<p><b>Status:</b> @Model.Status</p>
+<p><b>Date:</b> @Model.OrderDate</p>
+
+<hr />
+
+<h4>Order Details</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Product</th>
+        <th>Image</th>
+        <th>Weight</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+
+    @foreach (var item in Model.OrderItems)
+    {
+        <tr>
+            <td>@item.ProductName</td>
+            <td>
+                <img src="@item.Image" width="60" />
+            </td>
+            <td>@item.SelectedWeight</td>
+            <td>@item.Quantity</td>
+            <td>₹@item.Price</td>
+        </tr>
+    }
+
+    <tr>
+        <td colspan="4"><b>Total</b></td>
+        <td><b>₹@Model.TotalAmount</b></td>
+    </tr>
+</table>
+
+<br />
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+    Continue Shopping
+</a>
+
+<a asp-controller="Order" asp-action="Orders" class="btn btn-success">
+    View My Orders
+</a>
